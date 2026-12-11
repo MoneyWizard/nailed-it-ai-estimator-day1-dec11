@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Nailed It AI Estimator | Instant Deck & Project Quotes</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); font-family: 'Inter', system-ui, sans-serif; }
+.glow { box-shadow: 0 0 40px rgba(251, 191, 36, 0.3); }
+.card { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(251, 191, 36, 0.2); }
+input, select, textarea { background: rgba(15, 23, 42, 0.6); border: 1px solid #475569; color: white; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2); }
+.price { font-variant-numeric: tabular-nums; }
+@keyframes pulse-gold { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+.pulse { animation: pulse-gold 2s infinite; }
+</style>
+</head>
+<body class="text-white min-h-screen">
+<div class="container mx-auto px-4 py-8 max-w-6xl">
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <div class="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-black px-6 py-2 rounded-full text-sm mb-4 pulse">
+      DAY 1 / 30 • NAILED IT TOOL FACTORY
+    </div>
+    <h1 class="text-5xl md:text-7xl font-black mb-4 bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 bg-clip-text text-transparent">
+      AI ESTIMATOR
+    </h1>
+    <p class="text-xl md:text-2xl text-yellow-100 font-semibold">
+      Instant • Accurate • Revenue-Generating Quotes for Nailed It Construction
+    </p>
+    <p class="mt-2 text-slate-300">Trinity, TX • Houston Area • Licensed & Insured • (346) 341-4727</p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-8">
+    <!-- Input Form -->
+    <div class="card rounded-3xl p-8 glow">
+      <h2 class="text-3xl font-bold mb-6 text-yellow-400"><i class="fas fa-hammer mr-2"></i> Project Details</h2>
+      
+      <div class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-yellow-200">Project Type</label>
+          <select id="projectType" class="w-full p-4 rounded-xl text-lg">
+            <option value="deck">🔥 Custom Deck</option>
+            <option value="reno">🏠 Home Renovation</option>
+            <option value="carp">🪚 Custom Carpentry</option>
+            <option value="new">🏗️ New Construction / Addition</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-yellow-200">Length (ft)</label>
+            <input type="number" id="length" value="16" min="4" max="100" class="w-full p-4 rounded-xl text-lg">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-yellow-200">Width (ft)</label>
+            <input type="number" id="width" value="12" min="4" max="100" class="w-full p-4 rounded-xl text-lg">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-yellow-200">Material / Quality</label>
+          <select id="material" class="w-full p-4 rounded-xl text-lg">
+            <option value="pt">Pressure-Treated Wood ($22/sqft)</option>
+            <option value="cedar">Cedar / Redwood ($32/sqft)</option>
+            <option value="composite" selected>Premium Composite ($42/sqft)</option>
+            <option value="hardwood">Tropical Hardwood / Ipe ($55/sqft)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-yellow-200">Complexity</label>
+          <select id="complexity" class="w-full p-4 rounded-xl text-lg">
+            <option value="1">Simple / Ground Level</option>
+            <option value="1.2" selected>Standard Elevated</option>
+            <option value="1.5">Complex (Multi-level, Stairs, Railings)</option>
+            <option value="2">Premium / Custom Features</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-yellow-200">Describe Your Dream Project (AI Analyzes This)</label>
+          <textarea id="description" rows="4" class="w-full p-4 rounded-xl text-lg" placeholder="e.g. 16x20 composite deck with black aluminum railings, built-in benches, LED lighting, and a pergola..."></textarea>
+        </div>
+
+        <button onclick="calculateEstimate()" class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black font-black text-2xl py-5 rounded-2xl transition transform hover:scale-105 shadow-2xl">
+          ⚡ GENERATE AI ESTIMATE NOW
+        </button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="card rounded-3xl p-8 glow">
+      <h2 class="text-3xl font-bold mb-6 text-yellow-400"><i class="fas fa-dollar-sign mr-2"></i> Instant Quote</h2>
+      
+      <div class="text-center mb-6">
+        <div class="text-sm text-slate-400">ESTIMATED TOTAL</div>
+        <div id="totalPrice" class="text-6xl font-black text-yellow-400 price">$0</div>
+        <div id="confidence" class="text-lg mt-2 text-green-400">Waiting for input...</div>
+        <div id="timeline" class="text-slate-300 mt-1">Timeline: —</div>
+      </div>
+
+      <div class="bg-slate-800/50 rounded-2xl p-6 mb-6">
+        <h3 class="font-bold text-yellow-300 mb-3">Cost Breakdown</h3>
+        <div id="breakdown" class="space-y-2 text-sm">
+          <div class="flex justify-between"><span>Materials</span><span class="price">—</span></div>
+          <div class="flex justify-between"><span>Labor</span><span class="price">—</span></div>
+          <div class="flex justify-between"><span>Permits & Fees</span><span class="price">—</span></div>
+          <div class="flex justify-between"><span>Contingency (10%)</span><span class="price">—</span></div>
+        </div>
+      </div>
+
+      <canvas id="chart" height="120"></canvas>
+
+      <!-- Lead Capture -->
+      <div class="mt-6 pt-6 border-t border-slate-600">
+        <h3 class="font-bold text-yellow-300 mb-3">Get Full Professional Proposal</h3>
+        <input type="text" id="name" placeholder="Your Name" class="w-full p-3 rounded-xl mb-3">
+        <input type="email" id="email" placeholder="Email" class="w-full p-3 rounded-xl mb-3">
+        <input type="tel" id="phone" placeholder="Phone (346 area)" class="w-full p-3 rounded-xl mb-3">
+        <button onclick="captureLead()" class="w-full bg-green-500 hover:bg-green-600 text-black font-bold py-4 rounded-xl text-lg">
+          📩 EMAIL ME THE FULL QUOTE
+        </button>
+        <p id="leadStatus" class="text-center mt-2 text-sm text-green-400"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-12 text-slate-400 text-sm">
+    <p>Nailed It Construction • Trinity, TX • Powered by the 30-Day Tool Factory</p>
+    <p class="mt-1">Estimates are conceptual only. Final pricing confirmed on-site. Call (346) 341-4727</p>
+  </div>
+</div>
+
+<script>
+const pricing = {
+  deck: { pt: 22, cedar: 32, composite: 42, hardwood: 55 },
+  reno: { pt: 85, cedar: 110, composite: 140, hardwood: 180 },
+  carp: { pt: 45, cedar: 65, composite: 85, hardwood: 120 },
+  new: { pt: 160, cedar: 200, composite: 250, hardwood: 320 }
+};
+
+let chart;
+
+function calculateEstimate() {
+  const type = document.getElementById('projectType').value;
+  const length = parseFloat(document.getElementById('length').value) || 0;
+  const width = parseFloat(document.getElementById('width').value) || 0;
+  const material = document.getElementById('material').value;
+  const complexity = parseFloat(document.getElementById('complexity').value);
+  const desc = document.getElementById('description').value.toLowerCase();
+
+  const sqft = length * width;
+  let baseRate = pricing[type][material];
+
+  // AI-like description modifiers
+  let aiMultiplier = 1;
+  if (desc.includes('railing') || desc.includes('rail')) aiMultiplier += 0.08;
+  if (desc.includes('stair') || desc.includes('steps')) aiMultiplier += 0.12;
+  if (desc.includes('pergola') || desc.includes('cover')) aiMultiplier += 0.25;
+  if (desc.includes('light') || desc.includes('led')) aiMultiplier += 0.06;
+  if (desc.includes('bench') || desc.includes('seating')) aiMultiplier += 0.05;
+  if (desc.includes('elevated') || desc.includes('second')) aiMultiplier += 0.15;
+
+  const rate = baseRate * complexity * aiMultiplier;
+  const materials = sqft * rate * 0.55;
+  const labor = sqft * rate * 0.35;
+  const permits = Math.max(250, sqft * 1.5);
+  const subtotal = materials + labor + permits;
+  const contingency = subtotal * 0.10;
+  const total = subtotal + contingency;
+
+  const confidence = Math.min(95, 70 + Math.min(25, desc.length / 10));
+  const weeks = Math.ceil(sqft / 80 + complexity * 1.5);
+
+  document.getElementById('totalPrice').textContent = '$' + Math.round(total).toLocaleString();
+  document.getElementById('confidence').textContent = `${Math.round(confidence)}% Confidence • Based on Houston 2026 pricing`;
+  document.getElementById('timeline').textContent = `Estimated Timeline: ${weeks}–${weeks+2} weeks`;
+
+  document.getElementById('breakdown').innerHTML = `
+    <div class="flex justify-between"><span>Materials</span><span class="price">$${Math.round(materials).toLocaleString()}</span></div>
+    <div class="flex justify-between"><span>Labor</span><span class="price">$${Math.round(labor).toLocaleString()}</span></div>
+    <div class="flex justify-between"><span>Permits & Fees</span><span class="price">$${Math.round(permits).toLocaleString()}</span></div>
+    <div class="flex justify-between"><span>Contingency (10%)</span><span class="price">$${Math.round(contingency).toLocaleString()}</span></div>
+    <div class="flex justify-between font-bold text-yellow-400 border-t border-slate-600 pt-2 mt-2"><span>TOTAL</span><span class="price">$${Math.round(total).toLocaleString()}</span></div>
+  `;
+
+  // Chart
+  if (chart) chart.destroy();
+  const ctx = document.getElementById('chart').getContext('2d');
+  chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Materials', 'Labor', 'Permits', 'Contingency'],
+      datasets: [{
+        data: [materials, labor, permits, contingency],
+        backgroundColor: ['#fbbf24', '#f97316', '#ef4444', '#64748b']
+      }]
+    },
+    options: { plugins: { legend: { labels: { color: '#e2e8f0' } } } }
+  });
+}
+
+function captureLead() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  if (!name || !email) {
+    document.getElementById('leadStatus').textContent = 'Name and email required!';
+    return;
+  }
+  // In production this would POST to your backend / Formspree / etc.
+  document.getElementById('leadStatus').textContent = `✅ Quote locked in for ${name}! We'll email ${email} and call ${phone || 'soon'}.`;
+  // You can wire this to your CRM later
+  console.log('LEAD CAPTURED:', { name, email, phone, total: document.getElementById('totalPrice').textContent });
+}
+
+// Initial calc
+calculateEstimate();
+</script>
+</body>
+</html>
